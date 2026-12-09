@@ -1,35 +1,46 @@
 # Gaia Star Atlas
 
-A browser-based 3D map of 118,658 stars around the Sun, positioned with Gaia DR3 distances. It runs in a single HTML page using three.js; there is no build step.
+A browser-based 3D map of 118,658 stars around the Sun, positioned with Gaia DR3 distances. Built with React (interface) and three.js (rendering), TypeScript and Vite.
 
 ## Features
 
 - **3D star field**: galactic coordinates with the Sun at the origin. Each star's size and brightness are its apparent magnitude as seen from the camera's current position.
-- **Stellar drift**: play or scrub ±5 Myr along each star's measured space velocity, with motion trails. Choose a Sun-at-rest or galactic (LSR) frame. Drift can be turned off.
-- **Gliese 710 flyby**: a preset that jumps to its pass about 0.05 pc from the Sun, roughly 1.29 Myr from now.
-- **Spotlight**: shows the neighbours around the selected star within an adjustable radius (10 ly to about 3,200 ly), labelled with their distance from that star.
-- **Star lanes**: a nearest-neighbour graph (k links per star, capped by a maximum jump length) inside a region around the Sun, with Dijkstra route-finding between stars. **Copy graph as JSON** exports the current graph.
-- **HR diagram**: drag a box on the diagram to isolate those stars in 3D.
-- **Your own Gaia data**: drop in a CSV exported from the [Gaia Archive](https://gea.esac.esa.int/archive/). The ADQL query to use is shown in the page.
+- **Search** by proper name, catalogue name (e.g. *Alp Ori*, *GJ 1061*), `HIP 32349` or a Gaia DR3 source id.
+- **One units setting** (light years or parsecs) used by every readout, slider and map label.
+- **Star details**: distance, brightness, temperature, luminosity, motion and catalogue data, plus a *Neighbours* sphere that labels the stars around the selected one (10 ly to about 3,200 ly).
+- **Stellar motion** (Time tab): play or scrub ±5 Myr along each star's measured space velocity, with trails, in a Sun-fixed or galaxy (LSR) frame. Includes a **Gliese 710 flyby** preset (about 0.05 pc from the Sun, roughly 1.29 Myr from now).
+- **HR diagram**: drag a box on the diagram to show only those stars in 3D.
+- **Advanced tab**:
+  - **Star lanes**: a nearest-neighbour graph (k links per star, capped by a longest jump) in a region around the Sun, with shortest-route finding. The graph can be copied or downloaded as JSON.
+  - **Colour by distance source**: Gaia DR3 vs Hipparcos.
+  - **Your own Gaia data**: load a CSV exported from the [Gaia Archive](https://gea.esac.esa.int/archive/). The ADQL query to use is shown in the app.
 
-## Running locally
-
-The page loads its data with `fetch`, so it needs a local web server rather than opening the file directly:
+## Development
 
 ```sh
-python3 -m http.server 8000
-# open http://localhost:8000
+npm install
+npm run dev        # dev server with hot reload
+npm test           # unit tests (vitest)
+npm run build      # type-check, then build to dist/
+npm run preview    # serve the built site
 ```
 
-## Files
+`dist/` is a static site that can run from any sub-path (GitHub Pages, Netlify, any web server). It loads `stars.bin` and `meta.json` with `fetch`, so it must be served over HTTP rather than opened as a file.
+
+## Project layout
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole viewer: markup, styles and script. three.js r128 is loaded from cdnjs/jsDelivr. |
-| `stars.bin` | Star table: 13 float32 columns, column-major (`x y z mag absmag ci hip gaia spect vx vy vz hasrv`). |
-| `stars.b64.txt` | The same bytes as base64. It's a fallback for hosts that can't serve binary files, such as the claude.ai artifact. |
-| `meta.json` | Row count, column names, spectral-type lookup table and star names. |
-| `tools/prep.py` | Builds `stars.bin`, `stars.b64.txt` and `meta.json` from the source catalogue. |
+| `public/stars.bin` | Star table: 13 float32 columns, column-major (`x y z mag absmag ci hip gaia spect vx vy vz hasrv`). |
+| `public/meta.json` | Row count, column names, spectral-type lookup table and star names. |
+| `src/engine/` | three.js scene: `Engine.ts` (render loop, picking, labels, store wiring), `StarField.ts`, `LaneLayer.ts`, `CameraRig.ts`, `LabelLayer.ts`, and GLSL in `shaders/`. Not React: it reads the store and runs its own loop. |
+| `src/state/store.ts` | zustand store shared by the UI and the engine. |
+| `src/ui/` | React components: top bar and search, settings panel (View / Time / Advanced), star details, timeline, HR diagram. |
+| `src/lib/` | Pure logic: astronomy helpers, unit formatting, colours, lane graph and Dijkstra, spatial grid, slider scales. |
+| `src/data/` | Data loading: built-in catalogue, Gaia CSV parser, name index. |
+| `src/workers/` | Web workers for lane building and CSV parsing, so neither blocks the page. |
+| `tests/` | Unit tests. |
+| `tools/prep.py` | Builds `public/stars.bin` and `public/meta.json` from the source catalogue. |
 | `tools/lanes.py` | Exports a lane graph: `python3 tools/lanes.py [radius_pc] [max_jump_pc] [links_per_star]`. |
 | `exports/star_lanes_25pc.json` | Example lane graph: 25 pc radius, 3.5 pc maximum jump, 3 links per star. |
 

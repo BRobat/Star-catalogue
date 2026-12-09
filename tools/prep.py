@@ -1,9 +1,9 @@
 """Build stars.bin + meta.json for the viewer from the AT-HYG HYGLike catalogue.
 
 Usage: python tools/prep.py path/to/hyglike_from_athyg_v32.csv.gz   (run from the repo root)
-Writes stars.bin (13 float32 columns, column-major), stars.b64.txt and meta.json.
+Writes public/stars.bin (13 float32 columns, column-major) and public/meta.json.
 """
-import sys, base64
+import sys
 import pandas as pd, numpy as np, json
 src = sys.argv[1] if len(sys.argv) > 1 else 'hyglike_from_athyg_v32.csv.gz'
 df = pd.read_csv(src, low_memory=False)
@@ -30,7 +30,7 @@ tmin = -(g*v).sum(1)/np.maximum((v*v).sum(1),1e-12); dmin = np.linalg.norm(g+v*t
 ok=(tmin>-5)&(tmin<5)&(hasrv>0)
 for k in np.argsort(np.where(ok,dmin,1e9))[:8]: print(df.iloc[k][['proper','hip','gl']].tolist(), round(tmin[k],4),'Myr', round(dmin[k],3),'pc')
 arr = np.stack([c.astype(np.float32) for c in cols])  # column-major
-arr.tofile('stars.bin')
+arr.tofile('public/stars.bin')
 names = {}
 for i,(p,b,f,c,hd,gl) in enumerate(zip(df.proper, df.bayer, df.flam, df.con, df.hd, df.gl)):
     n = p if isinstance(p,str) and p else None
@@ -44,6 +44,5 @@ RENAME = {'Rigil Kentaurus': ['Alpha Centauri A', 'Rigil Kentaurus'], 'Toliman':
 for k, v in names.items():
     if v[0] in RENAME: names[k] = RENAME[v[0]]
 meta = {"n": len(df), "cols": ["x","y","z","mag","absmag","ci","hip","gaia","spect","vx","vy","vz","hasrv"], "spect": uniq, "names": names}
-json.dump(meta, open('meta.json','w'), separators=(',',':'))
-open('stars.b64.txt','w').write(base64.b64encode(open('stars.bin','rb').read()).decode())
+json.dump(meta, open('public/meta.json','w'), separators=(',',':'))
 print(len(df), len(names), len(uniq), gaia.mean(), np.percentile(df.dist,[50,90,99]))

@@ -1,0 +1,38 @@
+{
+  "name": "star-catalogue",
+  "version": "1.0.0",
+  "description": "A browser-based 3D map of 118,658 stars around the Sun, positioned with Gaia DR3 distances. Built with React and three.js.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BRobat/Star-catalogue.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BRobat/Star-catalogue/issues"
+  },
+  "homepage": "https://github.com/BRobat/Star-catalogue#readme",
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}
