@@ -5,7 +5,7 @@ Usage: python tools/lanes.py [radius_pc] [max_jump_pc] [links_per_star]   (run f
 import sys
 import numpy as np, json
 from scipy.spatial import cKDTree
-m=json.load(open('meta.json'));n=m['n'];a=np.fromfile('stars.bin',dtype=np.float32).reshape(-1,n)
+m=json.load(open('public/meta.json'));n=m['n'];a=np.fromfile('public/stars.bin',dtype=np.float32).reshape(-1,n)
 x,y,z,mag,absm,ci,hip,gaia,sp,vx,vy,vz,hasrv=a
 R=float(sys.argv[1]) if len(sys.argv)>1 else 25
 J=float(sys.argv[2]) if len(sys.argv)>2 else 3.5
