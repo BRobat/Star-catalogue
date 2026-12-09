@@ -42,7 +42,7 @@ export function TopBar() {
   const set = useStore((s) => s.set);
   return (
     <header className="topbar panel" data-occlude="top">
-      <div className="brand">Gaia <span>Star Atlas</span></div>
+      <div className="brand">Star <span>Atlas</span></div>
       <SearchBox />
       <div className="topbar-tools">
         <ViewMenu />

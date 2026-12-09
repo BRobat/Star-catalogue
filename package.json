@@ -1,7 +1,7 @@
 {
   "name": "star-catalogue",
   "version": "1.0.0",
-  "description": "A browser-based 3D map of 118,658 stars around the Sun, positioned with Gaia DR3 distances. Built with React and three.js.",
+  "description": "A browser-based 3D map of 118,658 stars around the Sun from the AT-HYG catalogue, with Gaia DR3 distances. Built with React and three.js.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -1,6 +1,6 @@
-# Gaia Star Atlas
+# Star Atlas
 
-A browser-based 3D map of 118,658 stars around the Sun, positioned with Gaia DR3 distances. Built with React (interface) and three.js (rendering), TypeScript and Vite.
+A browser-based 3D map of 118,658 stars around the Sun from the AT-HYG v3.2 catalogue (Hipparcos and Tycho-2 stars, 98% with Gaia DR3 distances). You can also load your own Gaia DR3 query. Built with React (interface) and three.js (rendering), TypeScript and Vite.
 
 ## Features
 
