@@ -81,4 +81,4 @@ The star data comes from the HYGLike subset of **AT-HYG v3.2** by David Nash (as
 
 The catalogue is limited to stars Tycho-2 and Hipparcos could see, so most faint red dwarfs beyond about 20 pc are missing. Lanes far from the Sun are therefore longer than a complete map would give.
 
-AT-HYG is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The files derived from it (`stars.bin`, `stars.b64.txt`, `meta.json` and `exports/`) are shared under the same licence, with attribution to the HYG/AT-HYG project.
+AT-HYG is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The files derived from it (`public/stars.bin`, `public/meta.json` and `exports/`) are shared under the same licence, with attribution to the HYG/AT-HYG project.
