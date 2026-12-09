@@ -27,6 +27,10 @@ npm run preview    # serve the built site
 
 `dist/` is a static site that can run from any sub-path (GitHub Pages, Netlify, any web server). It loads `stars.bin` and `meta.json` with `fetch`, so it must be served over HTTP rather than opened as a file.
 
+## Deploying
+
+`.github/workflows/deploy.yml` tests, builds and publishes `dist/` to GitHub Pages on every push to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. Deploying from a branch serves the unbuilt source, which browsers can't run.
+
 ## Project layout
 
 | Path | What it is |
