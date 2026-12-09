@@ -89,7 +89,7 @@ export const useStore = create<AtlasState>()((set, get) => ({
   distLimit: 100 / PC_LY,
   rings: true,
   starNames: true,
-  autoRotate: false,
+  autoRotate: true,
 
   selected: -1,
   keepCentred: true,
@@ -107,9 +107,9 @@ export const useStore = create<AtlasState>()((set, get) => ({
   hrBox: null,
   hrOpen: false,
 
-  lanesOn: false,
-  laneRadiusPc: 40 / PC_LY,
-  laneJumpPc: 3.5,
+  lanesOn: true,
+  laneRadiusPc: 25 / PC_LY,
+  laneJumpPc: 8 / PC_LY,
   laneLinks: 3,
   laneStats: null,
   routeOrigin: 0,
